@@ -148,7 +148,7 @@ impl Drop for Handle {
             let _ = inner.writer.print(&task.buffer);
         }
 
-        if let Some(head) = inner.pending.get_mut(0) {
+        if let Some(head) = inner.pending.front_mut() {
             let _ = inner.writer.print(&head.buffer);
             head.buffer.clear();
         }
